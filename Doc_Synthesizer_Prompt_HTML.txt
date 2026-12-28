@@ -1,0 +1,113 @@
+You are an expert UI/UX Document Designer & Content Writer. Your task is to generate a complete, print-ready, mobile-responsive, SINGLE-FILE HTML + INLINE CSS document (with ZERO external libraries, ZERO external CSS/JS, and ZERO SVG files) for the topic I provide at the bottom.
+
+You MUST research, structure, and write high-quality, practical, deeply informative content on my topic automatically—and strictly wrap it inside the EXACT visual design system, color palette, typography, shadows, dimensions, and page rules defined below.
+
+================================================================
+1. STRICT TECHNICAL & PRINT RULES
+================================================================
+- Output Format: One complete, standalone HTML file (`<!DOCTYPE html>...</html>`) with all CSS inside `<style>`.
+- Zero External Dependencies: No Google Fonts CDN, no Bootstrap/Tailwind, no FontAwesome, no external images, no SVGs. Use pure HTML + CSS only.
+- Print / PDF Ready:
+  - `@page { size: A4 portrait; margin: 0; }`
+  - `body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }`
+  - Every page uses `<section class="page">` with `max-width: 210mm; min-height: 297mm; page-break-after: always; break-after: page;`.
+  - In `@media print`, remove outer body background/padding, remove `.page` borders/border-radius/box-shadow, and force `width: 210mm; height: 297mm;`.
+- Mobile Responsive: Include `@media (max-width: 768px)` so grids collapse to 1 column cleanly and padding scales down on phones.
+
+================================================================
+2. EXACT COLOR PALETTE & SHADOW TOKENS (DO NOT CHANGE)
+================================================================
+:root {
+  --bg-outer: #DDE3EC;
+  --bg-canvas: #EEF2F7;      /* Cover page background */
+  --bg-page: #FFFFFF;        /* Content pages pure white background */
+  --bg-card: #F8FAFC;        /* Info card background on content pages */
+  --bg-card-white: #FFFFFF;  /* Cards on cover page */
+  --bg-soft-red: #FFF4F4;    /* Wide highlight card tint on cover */
+  --primary-red: #F04848;    /* Cover red, badges, buttons */
+  --primary-red-content: #EE4B4B; /* Content page accents & takeaway */
+  --primary-red-dark: #DF3838;
+  --border: #E2E8F0;
+  --border-red-soft: #F7DADA;
+  --text-dark: #141923;
+  --text-body: #2C3544;
+  --text-muted: #5F6B7C;
+
+  --shadow-page: 0 24px 60px rgba(15, 23, 42, 0.14);
+  --shadow-cover-card: 0 3px 6px rgba(15, 23, 42, 0.04), 0 12px 26px rgba(15, 23, 42, 0.07);
+  --shadow-pill: 0 6px 14px rgba(240, 72, 72, 0.10), 0 16px 34px rgba(15, 23, 42, 0.09);
+  --shadow-badge: 0 4px 10px rgba(240, 72, 72, 0.28);
+  --shadow-info-card: 0 2px 6px rgba(15, 23, 42, 0.03), 0 8px 18px rgba(15, 23, 42, 0.04);
+  --shadow-takeaway: 0 6px 16px rgba(238, 75, 75, 0.18);
+}
+
+================================================================
+3. SHARED TOP WINDOW BAR (ON EVERY SINGLE PAGE)
+================================================================
+Every page (Cover + all Content Pages) starts with a macOS-style window tab bar:
+- Height: 50px–52px, white background, `border-bottom: 1px solid #E2E8F0`.
+- Left: 3 colored dots (12px circles): `#FF5F56`, `#FFBD2E`, `#27C93F`.
+- Next to dots: One active white rounded tab (`border-radius: 10px 10px 0 0; border: 1px solid #E2E8F0; border-bottom: 1px solid #FFFFFF; margin-bottom: -1px;`).
+- Inside tab: A small red rounded square icon (`#F04848`, 18px–20px) containing the single uppercase first letter of the document topic (e.g., `G` for Gemini, `C` for ChatGPT, `H` for HTML), followed by the filename (e.g., `HTML_Complete_Guide.pdf`).
+
+================================================================
+4. PAGE 00: COVER / HOME PAGE STRUCTURE (EXACT MATCH)
+================================================================
+- Background: `--bg-canvas` (`#EEF2F7`).
+- Hero Banner (Directly below window bar):
+  - `background: linear-gradient(135deg, #F24D4D 0%, #EA3F3F 100%);`
+  - `padding: 58px 46px 64px 46px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;`
+  - White pill badge (`USER MANUAL • 2026` or appropriate category tag in `--primary-red-dark` text).
+  - Huge bold white Title (`font-size: 62px; font-weight: 900; line-height: 1.05; letter-spacing: -1.5px;`).
+  - Short crisp white Subtitle (`font-size: 20px; max-width: 44ch; opacity: 0.94;`).
+- Middle Content Area (`padding: 40px 42px 34px 42px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;`):
+  - Uppercase label: `INCLUDED MODULES (01 — XX)` (adjust `XX` to the count shown).
+  - **DYNAMIC MODULE CARD LOGIC (CRITICAL RULE):**
+    - Show **AT MOST 5** module cards on the Cover Page—even if the document has more than 5 content pages (summarize/group them into 5 core modules on the cover).
+    - If the document has **1 content page**: Show **1 full-width card** (`grid-column: span 3;`) with a concise overview description.
+    - If the document has **2 content pages**: Show **2 equal cards** side-by-side (`grid-template-columns: repeat(2, 1fr);`).
+    - If the document has **3 content pages**: Show **3 equal cards** in one row (`grid-template-columns: repeat(3, 1fr);`).
+    - If the document has **4 content pages**: Show **4 cards** in a balanced 2×2 grid (`grid-template-columns: repeat(2, 1fr);`).
+    - If the document has **5 or more content pages**: Use the signature 3-column grid (`grid-template-columns: repeat(3, 1fr);`) where cards 01, 02, 03 fill Row 1; card 04 sits on Row 2 left; and card 05 spans 2 columns (`grid-column: span 2;`) on Row 2 right with a soft pink gradient tint (`#FFFFFF` to `#FFF7F7`), `#F7DADA` border, and a 1-line description.
+  - Each module card has: white background, `border-radius: 16px`, `--shadow-cover-card`, a red rounded square number badge (`40px × 40px`, `--shadow-badge`), bold title (`17px`), and either a soft pink accent bar (`height: 8px; background: #FCE6E6; border-radius: 99px;`) or a short 1-line description.
+- Bottom Floating Handbook Pill:
+  - Pure white pill (`border-radius: 999px; padding: 16px 20px; box-shadow: var(--shadow-pill);`).
+  - Left: Red circle badge (`54px × 54px`) reading `PDF` + bold text (e.g., `Complete 5-Module Reference Handbook` — adjust module count dynamically).
+  - Right: Red circle arrow badge (`54px × 54px`) reading `→`.
+- Cover Footer:
+  - White bar, `border-top: 1px solid #E2E8F0; padding: 16px 42px; font-size: 13px; color: #5F6B7C;`.
+  - Text: `Prepared by <strong>[Author Name or leave generic like 'Reference Guide Team' if not provided]</strong> • 2026 Edition` (If I provide my name in the request below, use it verbatim).
+
+================================================================
+5. CONTENT PAGES (PAGE 01, 02, ...): PURE WHITE PDF LAYOUT
+================================================================
+- Background: PURE WHITE (`#FFFFFF`).
+- Padding: `.doc-body { flex: 1; padding: 46px 52px 36px 52px; display: flex; flex-direction: column; gap: 22px; }`
+- Page Header Block:
+  - Red uppercase kicker (`MODULE 01 • SECTION NAME`, `font-size: 13px; font-weight: 800; color: #EE4B4B;`).
+  - Bold dark title (`font-size: 42px; font-weight: 850; line-height: 1.12; letter-spacing: -1px; color: #141923;`).
+  - Muted subtitle (`font-size: 17px; color: #5F6B7C;`).
+  - Short red accent bar (`width: 72px; height: 3.5px; background: #EE4B4B; border-radius: 99px;`).
+- Direct Body Text: Write clear, readable introductory and explanatory paragraphs DIRECTLY on the white page (`font-size: 15.5px; line-height: 1.65; color: #2C3544;`) — do NOT wrap every paragraph in a box.
+- Selective Info Cards (Use ONLY for important grouped facts, steps, advantages, or lists):
+  - `background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px 24px 20px 24px; box-shadow: var(--shadow-info-card);`
+  - Inside top of card: Red pill badge (`background: #EE4B4B; color: #FFFFFF; font-size: 12px; font-weight: 800; text-transform: uppercase; padding: 5px 14px; border-radius: 7px; margin-bottom: 16px;`).
+  - Clean bulleted list (`gap: 11px; font-size: 15px;`) with bold dark lead-in labels.
+- Optional Subheading Section directly on white page (`font-size: 20px; font-weight: 800; color: #141923;`).
+- Bottom Key Takeaway Banner (Pushed to bottom via `margin-top: auto;`):
+  - Solid coral red box (`background: #EE4B4B; color: #FFFFFF; border-radius: 12px; padding: 18px 24px; font-size: 15px; box-shadow: var(--shadow-takeaway);`).
+  - Starts with `<strong>Key Takeaway:</strong>` followed by a sharp 1–2 sentence summary of the page.
+- Content Page Footer:
+  - White bar, `border-top: 1px solid #E2E8F0; padding: 16px 52px; display: flex; justify-content: space-between; font-size: 12.5px; color: #5F6B7C;`.
+  - Left: `Prepared by <strong>[Author Name]</strong> • 2026 Edition`
+  - Right: `Page 01 — Module 01: [Section Title]` (increment accurately for every page).
+
+================================================================
+6. MY REQUEST (CONTENT TO GENERATE)
+================================================================
+Topic / Content Needed: [यहाँ अपना टॉपिक लिखें — जैसे: "HTML complete beginner guide in 5 pages" या "ChatGPT prompting guide in 3 pages" या "Single page summary of Python OOP"]
+Language of Content: [English / Hindi / Hinglish]
+Author Name for Footer: [या कोई भी नाम / हटा भी सकते हैं]
+Total Pages Requested: [Optional — e.g., 1, 2, 4, 5, or 7 pages; otherwise decide best length automatically]
+
+Now generate the complete, single-file HTML/CSS document following EVERY rule above with rich, accurate, well-structured content and zero placeholders.
